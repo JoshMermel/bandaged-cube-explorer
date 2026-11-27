@@ -386,6 +386,13 @@ export function formatCubeHex(cube) {
   return '0x' + cube.toString(16);
 }
 
+export function studioUrl(cube) {
+  const params = new URLSearchParams();
+  params.set('tab', 'guide');
+  params.set('s', formatCubeHex(cube));
+  return `https://joshmermelstein.com/bandaged-cube-studio/#${params.toString()}`;
+}
+
 export const NAMED_CUBES = new Map([
   ["rubik's", 0x0n],
   ['clock', 0x20n],

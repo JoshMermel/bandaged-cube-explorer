@@ -205,6 +205,11 @@ button {
   background: #f3f4f6;
   color: #374151;
   border: 1px solid #d1d5db;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.4;
 }
 
 .small-btn:hover {

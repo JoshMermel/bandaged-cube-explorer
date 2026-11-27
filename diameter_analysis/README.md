@@ -1,8 +1,29 @@
-This code is intended to compute the diameter and radius of bandaged 3x3x3
-puzzles.
+# Diameter Analysis
 
-To use, run `cargo run --release`. 
+Zero-dependency Rust CLI for computing the graph size, diameter, antipodes,
+radius, and center of bandaged 3×3×3 Rubik's cube state-space graphs.
 
-To analyze a specific puzzle, modify the list in `main()`
+## Usage
 
-For more info see https://joshmermelstein.com/bandaged-cube-diameter/
+Analyze the default showcase puzzles (in HTM):
+
+```bash
+cargo run --release
+```
+
+Analyze specific puzzle IDs (hex `0x...` or decimal), optionally with `--qtm`
+or `--ignore-orientation`:
+
+```bash
+cargo run --release -- 0x108BF0846005A1
+cargo run --release -- --qtm --ignore-orientation 0x88000B42FB5A1
+```
+
+## Testing & Linting
+
+```bash
+cargo test
+cargo clippy --all-targets -- -D warnings
+```
+
+For more background, see https://joshmermelstein.com/bandaged-cube-diameter/

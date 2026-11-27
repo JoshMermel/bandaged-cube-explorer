@@ -7,6 +7,7 @@ import {
   faceToColor,
   parseCubeInput,
   randomStarterId,
+  studioUrl,
 } from './cube.js';
 import { DEFAULT_MAX_NODES, buildGraph } from './graph.js';
 import { renderCubeNet } from './legend.js';
@@ -44,6 +45,7 @@ const legendSvgEl = document.getElementById('legend-svg');
 const legendBadgeEl = document.getElementById('legend-badge');
 const legendMetaEl = document.getElementById('legend-meta');
 const copyIdBtn = document.getElementById('copy-id-btn');
+const studioNodeLink = document.getElementById('studio-node-link');
 const exploreNodeBtn = document.getElementById('explore-node-btn');
 const unpinBtn = document.getElementById('unpin-btn');
 
@@ -183,6 +185,7 @@ function updateLegend(node, { pinned = false } = {}) {
   legendMetaEl.append(idRow, distRow);
 
   const isStart = node.role === 'origin';
+  studioNodeLink.href = studioUrl(node.id);
   exploreNodeBtn.classList.toggle('hidden', isStart);
   unpinBtn.classList.toggle('hidden', !pinned);
 }

@@ -15,6 +15,7 @@ import {
   rotY,
   rotZ,
   setBit,
+  studioUrl,
 } from '../js/cube.js';
 import { buildGraph } from '../js/graph.js';
 import { FACE_NET_DATA, computeCenterConnectedStickers } from '../js/legend.js';
@@ -160,4 +161,11 @@ test('parseCubeInput handles named cubes, apostrophes, hex, and invalid bounds',
   assert.ok(parseCubeInput('not-a-cube').error);
   assert.ok(parseCubeInput('-1').error);
   assert.ok(parseCubeInput((MAX_CUBE_ID + 1n).toString()).error);
+});
+
+test('studioUrl builds Bandaged Cube Studio deep-links', () => {
+  assert.equal(
+    studioUrl(0x108bf0846005a1n),
+    'https://joshmermelstein.com/bandaged-cube-studio/#tab=guide&s=0x108bf0846005a1'
+  );
 });
